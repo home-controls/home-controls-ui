@@ -83,6 +83,12 @@ each app's name. `npm run check` type-checks the kit.
 `tools/screenshots.py` takes the README screenshots with headless Chrome (dark, 1440 x 900, a fresh
 profile per page). Point it at a simulator or a mock, never at a real home: the pictures end up public.
 
+## How releases are made
+
+Releases are tagged commits that GitHub Actions has checked (type check, the gallery build, the copy
+check). The apps take the kit by copying a release into their own repository, where their builds check
+the copy against `KIT.json`.
+
 ## License
 
 MIT (see `LICENSE`). Zigbee and the Zigbee logo are trademarks of the Connectivity Standards Alliance;
