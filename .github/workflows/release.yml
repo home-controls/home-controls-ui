@@ -81,4 +81,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 tools/release_info.py --tag "$GITHUB_REF_NAME" --notes "$RUNNER_TEMP/notes.md" >/dev/null
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Zigbee UI $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Home Controls UI $VERSION" --notes-file "$RUNNER_TEMP/notes.md"

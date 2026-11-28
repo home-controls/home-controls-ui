@@ -13,6 +13,8 @@ import { toast } from "../src/toast";
 import { initTheme } from "../src/theme";
 import { route, setDefaultPage } from "../src/route";
 import { ago, bytes, duration, nowS } from "../src/format";
+import { MARKS, type MarkId } from "../src/logos";
+import { Logo } from "../src/icons";
 
 const { embedded } = initTheme("zui.theme");
 setDefaultPage("overview");
@@ -76,6 +78,15 @@ function Gallery() {
           <Card title="Signal"><LineChart label="RSSI" unit="dBm" x0={t0} x1={t0 + 3600}
             series={[{ name: "Sniffer 2", color: "var(--series-1)", points: pts(0) }, { name: "HA box", color: "var(--series-2)", points: pts(1) }]} /></Card>
           <Card title="Empty"><Empty>Nothing here yet.</Empty></Card>
+          <Card title="Logos">
+            {(Object.keys(MARKS) as MarkId[]).map((id) => (
+              <div class="toolbar" key={id}>
+                <Logo src={MARKS[id].mark} size={64} title={id} /><Logo src={MARKS[id].mark} size={24} /><Logo src={MARKS[id].mark} size={16} />
+                <Logo src={MARKS[id].glyph} size={24} /><code>{id}</code>
+              </div>
+            ))}
+            <p><a href="plain.html">A plain page (no Preact)</a></p>
+          </Card>
         </div>
       </div>
     </Shell>

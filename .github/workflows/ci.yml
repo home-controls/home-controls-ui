@@ -30,7 +30,7 @@ jobs:
           node-version: 24
       - name: Install (lockfile only, no install scripts)
         run: npm ci --ignore-scripts
-      - name: Type check
+      - name: Generated files are current, and the type check
         run: npm run check
       - name: The gallery builds
         run: npx vite build demo --outDir "$RUNNER_TEMP/gallery" --emptyOutDir

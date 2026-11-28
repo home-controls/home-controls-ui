@@ -1,4 +1,4 @@
-// The one layout every Zigbee app uses: the logo and the app's name (a menu to the other apps when
+// The one layout every Home Controls app uses: the logo and the app's name (a menu to the other apps when
 // they are known), page tabs on top (at the bottom on a phone), status on the right, a banner
 // line, the page, one dialog and the toasts.
 
@@ -27,7 +27,7 @@ export interface NavItem {
   badge?: number;
 }
 
-export function Shell({ app, version, nav, page, right, banner, links = {}, embedded, children }: {
+export function Shell({ app, version, nav, page, right, banner, links = {}, embedded, logo, children }: {
   app: AppId;
   version?: string;
   nav: NavItem[];
@@ -41,6 +41,8 @@ export function Shell({ app, version, nav, page, right, banner, links = {}, embe
   links?: Partial<Record<AppId, string>>;
   /** Inside Home Assistant: HA's theme rules, so there is no theme button. */
   embedded?: boolean;
+  /** The logo's image (default: the Zigbee mark); see `MARKS` in logos.ts. */
+  logo?: string;
   children: ComponentChildren;
 }) {
   const tabs = (cls: "tabs" | "bottom-tabs") => (
@@ -57,7 +59,7 @@ export function Shell({ app, version, nav, page, right, banner, links = {}, embe
   return (
     <div class={`shell app-${app}`}>
       <header class="top">
-        <Brand app={app} version={version} links={links} />
+        <Brand app={app} version={version} links={links} logo={logo} />
         {tabs("tabs")}
         <div class="top-right">
           {right}
@@ -73,7 +75,7 @@ export function Shell({ app, version, nav, page, right, banner, links = {}, embe
   );
 }
 
-export function Brand({ app, version, links = {} }: { app: AppId; version?: string; links?: Partial<Record<AppId, string>> }) {
+export function Brand({ app, version, links = {}, logo }: { app: AppId; version?: string; links?: Partial<Record<AppId, string>>; logo?: string }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const others = (Object.keys(APPS) as AppId[]).filter((a) => a !== app && links[a]);
@@ -88,12 +90,12 @@ export function Brand({ app, version, links = {} }: { app: AppId; version?: stri
     return () => { document.removeEventListener("pointerdown", off); document.removeEventListener("keydown", esc); };
   }, [open]);
   if (!others.length) {
-    return <div class="brand" title={tip}><Logo size={24} /><span>{name}</span></div>;
+    return <div class="brand" title={tip}><Logo size={24} src={logo} /><span>{name}</span></div>;
   }
   return (
     <div class="brand" ref={box}>
       <button type="button" class="brand-btn" title={tip} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <Logo size={24} /><span>{name}</span><Icon name="caret" size={16} class="caret" />
+        <Logo size={24} src={logo} /><span>{name}</span><Icon name="caret" size={16} class="caret" />
       </button>
       {open && (
         <div class="apps-menu" role="menu">
@@ -103,7 +105,7 @@ export function Brand({ app, version, links = {} }: { app: AppId; version?: stri
               target={a === app ? undefined : /^https?:/.test(links[a] || "") ? "_blank" : "_top"}
               rel={/^https?:/.test(links[a] || "") ? "noopener" : undefined}
               onClick={() => setOpen(false)}>
-              <Logo size={28} />
+              <Logo size={28} src={logo} />
               <b>{APPS[a].name}{a === app && version ? <span class="brand-ver"> {version}</span> : null}</b>
               <small>{APPS[a].blurb}</small>
             </a>
@@ -125,10 +127,10 @@ export function ThemeButton() {
 }
 
 /** The whole page while the app has nothing to show yet. */
-export function Splash({ children }: { children: ComponentChildren }) {
+export function Splash({ children, logo }: { children: ComponentChildren; logo?: string }) {
   return (
     <div class="splash">
-      <Logo size={44} />
+      <Logo size={44} src={logo} />
       <p>{children}</p>
     </div>
   );

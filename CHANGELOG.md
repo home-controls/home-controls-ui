@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.0.0
+
+zigbee-ui becomes **home-controls-ui**: the one design codebase for every Home Controls app, not just
+the Zigbee three.
+
+- `tokens/tokens.json` is the source of truth for colour, type, spacing, radius, shadow and sizes (the
+  same file the Home Controls design system shows). `npm run build` generates `src/tokens.css` and a
+  new `src/tokens.ts`; `npm run check` fails when they are out of date. `tokens.css` keeps every
+  variable it had, with the same values in every theme, and adds `--space-*`, `--radius-*`,
+  `--shadow-*`, `--control-h*`, `--topbar-h`, `--icon` and `.t-*` type-style classes.
+- New family marks in `src/assets/logos/` (Home Controls, StatusGlow: mark, glyph, light and dark
+  lockups) and `src/logos.ts`. The Zigbee apps keep the Zigbee logo.
+- `src/plain/`: the kit for pages without Preact. `hc.js` (theme with Home Assistant following, icons,
+  confirm dialog, toasts, `ago`/`duration`) and `icons.svg`, a sprite generated from `icons.tsx`.
+- `tools/sync.mjs --plain` copies just what such a page needs (tokens.css, base.css, fonts-ha.css,
+  plain/, logo marks). KIT.json now records `kit: "home-controls-ui"` and the profile; a copy synced
+  from zigbee-ui is replaced cleanly by the first sync from here.
+
 ## 1.2.0
 
 - `useFamily()` finds the other Zigbee apps for the app menu through Home Assistant: Zigbee Studio

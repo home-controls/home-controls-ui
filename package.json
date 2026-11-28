@@ -1,11 +1,12 @@
 {
-  "name": "zigbee-ui",
+  "name": "home-controls-ui",
   "private": true,
-  "version": "1.2.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite demo --port 5175 --strictPort",
-    "check": "tsc --noEmit",
+    "dev": "vite --port 5175 --strictPort",
+    "build": "node tools/build-tokens.mjs && node tools/build-icons.mjs",
+    "check": "node tools/build-tokens.mjs --check && node tools/build-icons.mjs --check && tsc --noEmit",
     "sync": "node tools/sync.mjs"
   },
   "dependencies": {
