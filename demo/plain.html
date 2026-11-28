@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StatusGlow</title>
+  <!-- no flash: apply the saved theme before the CSS paints -->
+  <script>try { var t = localStorage.getItem("statusglow-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="icon" href="../src/assets/logos/statusglow-mark.svg">
+  <link rel="stylesheet" href="../src/tokens.css">
+  <link rel="stylesheet" href="../src/base.css">
+  <style>body { overflow: auto; } .shell { min-height: 100%; }</style>
+</head>
+<body>
+  <!-- A page with no Preact, built from base.css classes + plain/hc.js: the shape StatusGlow's
+       data/index.html takes after its move. Paths here point at src/; a synced copy uses kit/. -->
+  <div class="shell">
+    <header class="top">
+      <div class="brand"><img class="logo" src="../src/assets/logos/statusglow-mark.svg" width="24" height="24" alt=""><span>StatusGlow</span></div>
+      <nav class="tabs" aria-label="Pages">
+        <a href="#home" class="active"><span data-icon="home"></span><span>Home</span></a>
+        <a href="#effects"><span data-icon="sun"></span><span>Effects</span></a>
+        <a href="#settings"><span data-icon="gear"></span><span>Settings</span></a>
+      </nav>
+      <div class="top-right">
+        <span class="pill ok"><span class="dot"></span><span class="pill-text">Available</span></span>
+        <button type="button" class="icon-btn" data-hc-theme></button>
+      </div>
+    </header>
+    <main>
+      <div class="page">
+        <div class="page-head"><div><h1>Home</h1><p class="lede">Teams presence, shown on 30 LEDs.</p></div></div>
+        <div class="stats">
+          <div class="stat ok"><div class="stat-label">Presence</div><div class="stat-value">Available</div><div class="stat-sub" id="since">—</div></div>
+          <div class="stat"><div class="stat-label">Wi-Fi</div><div class="stat-value">-58 <span class="unit">dBm</span></div><div class="stat-sub">Good</div></div>
+          <div class="stat"><div class="stat-label">Uptime</div><div class="stat-value" id="up">—</div><div class="stat-sub">since the last restart</div></div>
+        </div>
+        <div class="masonry">
+          <section class="card">
+            <div class="card-head"><h2>Light</h2><div class="card-actions"><button type="button" class="btn small" id="test">Test</button></div></div>
+            <dl class="kv"><dt>Effect</dt><dd>Breathe</dd><dt>Brightness</dt><dd>64%</dd></dl>
+          </section>
+          <section class="card">
+            <div class="card-head"><h2>Device</h2></div>
+            <div class="row-btns"><button type="button" class="btn" id="restart">Restart</button><button type="button" class="btn danger" id="reset">Factory reset</button></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../src/plain/hc.js"></script>
+  <script>
+    HC.initTheme("statusglow-theme");
+    document.querySelectorAll("[data-icon]").forEach(function (s) { s.replaceWith(HC.icon(s.dataset.icon, 18)); });
+    document.getElementById("since").textContent = "since " + HC.ago(Date.now() / 1000 - 420);
+    document.getElementById("up").textContent = HC.duration(7800);
+    document.getElementById("test").onclick = function () { HC.toast("Test pattern sent.", "ok"); };
+    document.getElementById("restart").onclick = function () {
+      HC.confirmIt({ title: "Restart StatusGlow?", body: "The light goes dark for about 10 seconds.", confirmLabel: "Restart" })
+        .then(function (yes) { if (yes) HC.toast("Restarting…"); });
+    };
+    document.getElementById("reset").onclick = function () {
+      HC.confirmIt({ title: "Factory reset?", body: "Wi-Fi, Teams sign-in and every setting are erased.", danger: true, confirmText: "StatusGlow", confirmLabel: "Reset" })
+        .then(function (yes) { if (yes) HC.toast("Resetting…", "warn"); });
+    };
+  </script>
+</body>
+</html>

@@ -1,20 +1,30 @@
-// Copies the kit into an app:  node <zigbee-ui>/tools/sync.mjs <app>/web/src/kit
-// Writes KIT.json (kit version + a SHA-256 per file) and check.mjs next to the copy. The app's
-// build runs check.mjs, which fails when a copied file was edited by hand: change the kit, then sync.
+// Copies the kit into an app, the only way apps take it:
+//   node <home-controls-ui>/tools/sync.mjs <app>/web/src/kit          Preact apps: everything in src/ but plain/
+//   node <home-controls-ui>/tools/sync.mjs <app>/data/kit --plain     pages without Preact (ESP32 data/, one-file
+//                                                                     panels): tokens.css, base.css, fonts-ha.css,
+//                                                                     plain/hc.js, plain/icons.svg and the
+//                                                                     logo marks and glyphs (not the lockups)
+// Writes KIT.json (kit, profile, version and a SHA-256 per file) and check.mjs next to the copy. The app's build
+// runs check.mjs, which fails when a copied file was edited by hand: change the kit, then sync.
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const KIT = "home-controls-ui";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const src = join(root, "src");
-const dest = process.argv[2] && resolve(process.argv[2]);
+const args = process.argv.slice(2);
+const plain = args.includes("--plain");
+const dest = args.find((a) => !a.startsWith("--"));
 if (!dest) {
-  console.error("usage: node tools/sync.mjs <app>/web/src/kit");
+  console.error("usage: node tools/sync.mjs <app>/web/src/kit [--plain]");
   process.exit(2);
 }
+const out = resolve(dest);
 const version = readFileSync(join(root, "VERSION"), "utf8").trim();
 const walk = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
+const rel = (p) => relative(src, p).split(sep).join("/");
 // text files hash with LF line ends, so a CRLF checkout on Windows still matches
 const hash = (p) => {
   let b = readFileSync(p);
@@ -22,20 +32,26 @@ const hash = (p) => {
   return createHash("sha256").update(b).digest("hex");
 };
 
-// files the previous sync put there and the kit no longer has
-const oldManifest = join(dest, "KIT.json");
-if (existsSync(oldManifest)) {
-  for (const f of Object.keys(JSON.parse(readFileSync(oldManifest, "utf8")).files)) {
-    if (!existsSync(join(src, f))) rmSync(join(dest, f), { force: true });
+const PLAIN = ["tokens.css", "base.css", "fonts-ha.css", "plain/hc.js", "plain/icons.svg"];
+const all = walk(src).map(rel).sort();
+const pick = plain
+  ? all.filter((f) => PLAIN.includes(f) || /^assets\/logos\/[\w-]+-(mark|glyph)\.svg$/.test(f))
+  : all.filter((f) => !f.startsWith("plain/"));
+for (const f of PLAIN) if (plain && !all.includes(f)) throw new Error(`src/${f} is missing (run npm run build)`);
+
+// files the previous sync put there that this one does not (kit changes, or zigbee-ui's old copy)
+const manifest = join(out, "KIT.json");
+if (existsSync(manifest)) {
+  for (const f of Object.keys(JSON.parse(readFileSync(manifest, "utf8")).files)) {
+    if (!pick.includes(f)) rmSync(join(out, f), { force: true });
   }
 }
 const files = {};
-for (const p of walk(src).sort()) {
-  const rel = relative(src, p).split(sep).join("/");
-  mkdirSync(dirname(join(dest, rel)), { recursive: true });
-  copyFileSync(p, join(dest, rel));
-  files[rel] = hash(p);
+for (const f of pick) {
+  mkdirSync(dirname(join(out, f)), { recursive: true });
+  copyFileSync(join(src, f), join(out, f));
+  files[f] = hash(join(src, f));
 }
-writeFileSync(oldManifest, JSON.stringify({ kit: "zigbee-ui", version, files }, null, 2) + "\n");
-copyFileSync(join(root, "tools", "check.mjs"), join(dest, "check.mjs"));
-console.log(`zigbee-ui ${version}: ${Object.keys(files).length} files -> ${dest}`);
+writeFileSync(manifest, JSON.stringify({ kit: KIT, profile: plain ? "plain" : "app", version, files }, null, 2) + "\n");
+copyFileSync(join(root, "tools", "check.mjs"), join(out, "check.mjs"));
+console.log(`${KIT} ${version} (${plain ? "plain" : "app"}): ${pick.length} files -> ${out}`);
