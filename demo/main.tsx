@@ -36,7 +36,7 @@ function Gallery() {
   const pts = (k: number): XY[] => Array.from({ length: 60 }, (_, i) => { const v = -70 + 8 * Math.sin(i / (6 + k)) - k * 6; return [t0 + i * 60, v, v - 3, v + 3]; });
   return (
     <Shell app={app} version="1.0.0" nav={NAV} page={route.value[0]} embedded={embedded}
-      links={{ studio: "#/", sniffer: "#/", bridge: "#/" }}
+      links={{ studio: "#/", sniffer: "#/", bridge: "#/", control4: "#/" }}
       right={<>
         <Pill ok label="Online" title="Connected" />
         <Pill tone="warn" icon="download" label="Update 1.0.1" />
@@ -47,7 +47,7 @@ function Gallery() {
         <div class="page-head">
           <div><h1>{APPS[app].name}</h1><p class="lede">{APPS[app].blurb}</p></div>
           <div class="toolbar">
-            <Seg label="App" value={app} onChange={setApp} options={[{ v: "studio", label: "Studio" }, { v: "sniffer", label: "Sniffer" }, { v: "bridge", label: "Bridge" }]} />
+            <Seg label="App" value={app} onChange={setApp} options={[{ v: "studio", label: "Studio" }, { v: "sniffer", label: "Sniffer" }, { v: "bridge", label: "Bridge" }, { v: "control4", label: "Control4" }]} />
             <Search value={q} onInput={setQ} placeholder="Search" />
           </div>
         </div>
