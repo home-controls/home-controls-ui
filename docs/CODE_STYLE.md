@@ -126,6 +126,10 @@ Generated and committed, so excluded from Biome in `biome.json` (change the sour
 The gallery build goes to `dist/gallery/`, which is not committed. CI's last `node` step fails when `npm run build`
 changed a committed file.
 
+main takes changes only through pull requests that pass CI (the `main` ruleset). The one exception is the release
+workflow: on a `v<version>` tag it moves main to the tag with the release deploy key, the ruleset's only bypass, kept
+as a secret of the `release` environment, which only `v*` tags can use.
+
 Run the checks locally:
 
 ```
