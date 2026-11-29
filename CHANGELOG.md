@@ -4,7 +4,7 @@
 
 - The bridge is **Stick Bridge** ("Radio sticks on Ethernet") in `APPS` and the app menu. It was renamed
   because it carries any radio stick, not only Zigbee, so it now has its own family mark instead of the
-  Zigbee logo: a USB stick with its amber radio light and two waves (`stick-bridge` in `MARKS`: mark, glyph,
+  Zigbee logo: a stick from a tree with a single leaf, in blue and white only (`stick-bridge` in `MARKS`: mark, glyph,
   light and dark lockups).
 - Control4 Studio's light and dark lockups (the mark and the name in Roboto 500).
 - From zigbee-ui 1.2.1, which was released next to 2.x and is now part of it: the kit type-checks with
