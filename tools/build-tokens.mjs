@@ -2,13 +2,13 @@
 // Home Controls design system shows):
 //   src/tokens.css  the CSS custom properties every app and page loads first
 //   src/tokens.ts   the same values for code (charts, canvas, the bridge's firmware pages)
-// node tools/build-tokens.mjs          write both
-// node tools/build-tokens.mjs --check  fail if either is out of date, or tokens.json drifted
+// node tools/build-tokens.mjs          write both; fail if tokens.json drifted (below)
+// node tools/build-tokens.mjs --check  write nothing; fail if either is out of date, or tokens.json drifted
 //
 // Inside Home Assistant, theme.ts swaps the BASE colours for HA's own theme at run time, so every
 // colour derived from them stays a color-mix() of the base variables here, never a fixed value.
 // tokens.json still carries the fixed light/dark result of each mix, so the design system can show
-// it; --check fails when those drift from what the mix gives.
+// it; the build fails when those drift from what the mix gives.
 import {existsSync, readFileSync, writeFileSync} from "node:fs";
 import {dirname, join, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -158,7 +158,11 @@ if (check) {
     if (drift.length || stale.length) process.exit(1);
     console.log("tokens: up to date");
 } else {
-    if (drift.length) console.warn(`warning: mixed colours drifted in tokens.json:\n  ${drift.join("\n  ")}`);
     for (const [p, s] of Object.entries(outputs)) writeFileSync(join(root, p), s);
     console.log(`tokens: wrote ${Object.keys(outputs).join(", ")}`);
+    // CI runs the build, not --check, so a drift fails the build too (after writing, so the files show the mix)
+    if (drift.length) {
+        console.error(`tokens.json: mixed colours drifted from their mix:\n  ${drift.join("\n  ")}`);
+        process.exit(1);
+    }
 }
