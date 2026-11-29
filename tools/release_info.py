@@ -19,10 +19,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # ---- this repository: each file that states the version, and the regex (group 1) or "json" that finds it
 VERSIONS = [
-    ('VERSION', '^(\\S+)\\s*$'),
-    ('package.json', 'json'),
+    ("VERSION", "^(\\S+)\\s*$"),
+    ("package.json", "json"),
 ]
-CHANGELOG = 'CHANGELOG.md'
+CHANGELOG = "CHANGELOG.md"
 NOTES_MAX = None  # bytes, when something shows the notes with a limit
 # ----
 
