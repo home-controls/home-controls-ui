@@ -18,7 +18,7 @@ in, so a change here reaches all of them. (Until 2.0 this repository was `zigbee
 | StatusGlow | ESP32 Microsoft Teams presence light with a local web UI | plain (`data/kit/`) |
 | HA Admin MCP | Home Assistant add-on panel | plain |
 
-The design system on claude.ai ("Home Controls") shows the same tokens, components and logos for
+The Home Controls design system shows the same tokens, components and logos for
 people and agents to browse. This repository is the source; the design system follows it.
 
 ## The design language
