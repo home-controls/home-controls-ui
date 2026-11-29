@@ -60,7 +60,7 @@ def main() -> None:
             ]
             if not a.light:
                 args += ["--force-dark-mode", "--blink-settings=preferredColorScheme=0"]
-            subprocess.run(args + [url], check=True, capture_output=True, timeout=120)
+            subprocess.run([*args, url], check=True, capture_output=True, timeout=120)
         print(f"{target} ({target.stat().st_size // 1024} KiB)")
 
 

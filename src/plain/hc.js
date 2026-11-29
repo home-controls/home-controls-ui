@@ -91,8 +91,8 @@
     /** Buttons with data-hc-theme cycle Auto / Dark / Light and show the matching icon. */
     function paintThemeButtons() {
         var buttons = document.querySelectorAll("[data-hc-theme]");
-        for (var i = 0; i < buttons.length; i++) {
-            var b = buttons[i];
+        for (let i = 0; i < buttons.length; i++) {
+            const b = buttons[i];
             b.title = "Theme: " + (choice === "auto" ? "follows the system" : choice) + " (click to change)";
             b.setAttribute("aria-label", "Theme");
             b.replaceChildren(icon(choice === "light" ? "sun" : choice === "dark" ? "moon" : "contrast", 18));
@@ -105,10 +105,10 @@
         storageKey = key;
         var embedded = followHomeAssistant();
         if (embedded) {
-            var buttons = document.querySelectorAll("[data-hc-theme]");
-            for (var i = 0; i < buttons.length; i++) buttons[i].hidden = true; // HA's theme rules
+            const buttons = document.querySelectorAll("[data-hc-theme]");
+            for (let i = 0; i < buttons.length; i++) buttons[i].hidden = true; // HA's theme rules
         } else {
-            var saved = null;
+            let saved = null;
             try {
                 saved = localStorage.getItem(key);
             } catch (e) {
@@ -134,7 +134,7 @@
         s.setAttribute("height", size);
         if (title) {
             s.setAttribute("role", "img");
-            var t = document.createElementNS(SVG, "title");
+            const t = document.createElementNS(SVG, "title");
             t.textContent = title;
             s.appendChild(t);
         } else s.setAttribute("aria-hidden", "true");
@@ -169,8 +169,8 @@
             if (opts.body) box.appendChild(el("div", "dialog-body", opts.body));
             var input = null;
             if (opts.confirmText) {
-                var f = el("label", "dialog-field");
-                var lead = el("span");
+                const f = el("label", "dialog-field");
+                const lead = el("span");
                 lead.append("Type ", el("code", null, opts.confirmText), " to confirm");
                 input = el("input");
                 input.autocomplete = "off";
@@ -259,7 +259,7 @@
         return s < 45 ? "just now" : duration(s) + " ago";
     }
 
-    var HC = (window.HC = {
+    var HC = {
         initTheme: initTheme,
         followHomeAssistant: followHomeAssistant,
         setTheme: setTheme,
@@ -276,5 +276,6 @@
         toast: toast,
         duration: duration,
         ago: ago,
-    });
+    };
+    window.HC = HC;
 })();

@@ -78,7 +78,8 @@ export function useFamily(known: Links = {}): Links {
     const [f, setF] = useState<Links>({});
     useEffect(() => {
         let live = true;
-        (found ??= discover()).then((v) => live && setF(v));
+        found ??= discover();
+        found.then((v) => live && setF(v));
         return () => {
             live = false;
         };

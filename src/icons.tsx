@@ -69,22 +69,27 @@ const P: Record<string, string> = {
 export type IconName = keyof typeof P;
 
 export function Icon({name, size = 20, class: cls, title}: {name: IconName | string; size?: number; class?: string; title?: string}): JSX.Element {
-    return (
-        <svg
-            class={`icon ${cls || ""}`}
-            width={size}
-            height={size}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden={title ? undefined : "true"}
-            role={title ? "img" : undefined}
-        >
-            {title && <title>{title}</title>}
-            <path d={P[name] || P.sensor} />
+    const look = {
+        class: `icon ${cls || ""}`,
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        "stroke-width": "1.8",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+    } as const;
+    const path = <path d={P[name] || P.sensor} />;
+    // with a title it is an image with that name; without one it is decoration, hidden from screen readers
+    return title ? (
+        <svg {...look} role="img">
+            <title>{title}</title>
+            {path}
+        </svg>
+    ) : (
+        <svg {...look} aria-hidden="true">
+            {path}
         </svg>
     );
 }

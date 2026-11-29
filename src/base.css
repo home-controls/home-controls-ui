@@ -383,6 +383,11 @@ main {
     gap: 2px;
     flex-wrap: wrap;
 }
+/* <Seg> is a <fieldset> (a group of buttons): drop the browser's fieldset margin and min-width so it sizes as a div */
+fieldset.seg {
+    margin: 0;
+    min-inline-size: auto;
+}
 .seg button {
     border: 0;
     background: transparent;

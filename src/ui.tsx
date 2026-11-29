@@ -219,13 +219,13 @@ export function Seg<T extends string>({
     label: string;
 }) {
     return (
-        <div class="seg" role="group" aria-label={label}>
+        <fieldset class="seg" aria-label={label}>
             {options.map((o) => (
                 <button type="button" aria-pressed={o.v === value} onClick={() => onChange(o.v)}>
                     {o.label}
                 </button>
             ))}
-        </div>
+        </fieldset>
     );
 }
 
@@ -291,6 +291,7 @@ export function Rssi({v, title}: {v: number | undefined; title?: string}) {
 /** A labelled input for a .form-grid. */
 export function Field({label, children, help}: {label: string; children: ComponentChildren; help?: ComponentChildren}) {
     return (
+        // biome-ignore lint/a11y/noLabelWithoutControl: the control is the children, an <input> or <select> the caller passes
         <label>
             <span>{label}</span>
             {children}

@@ -96,7 +96,7 @@ glyphs) link the two stylesheets, write their HTML with `base.css`'s classes, an
 `kit/plain/hc.js`:
 
 ```html
-<script>try { var t = localStorage.getItem("statusglow-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { const t = localStorage.getItem("statusglow-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="kit/tokens.css">
 <link rel="stylesheet" href="kit/base.css">
 ...

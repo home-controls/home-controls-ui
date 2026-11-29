@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["src/**", "tools/**", "demo/**", "tokens/**", "*.json", "!**/package-lock.json", "!src/tokens.css", "!src/tokens.ts"]
+    "includes": ["src/**", "tools/**", "demo/**", "tokens/**", "*.json", "!**/package-lock.json", "!src/tokens.css", "!src/tokens.ts", "!src/plain/icons.svg"]
   },
   "formatter": {
     "enabled": true,

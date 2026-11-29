@@ -54,7 +54,10 @@ export function followHomeAssistant(): boolean {
         if (key === last) return;
         last = key;
         const root = document.documentElement;
-        MAP.forEach(([mine], i) => (values[i] ? root.style.setProperty(mine, values[i]) : root.style.removeProperty(mine)));
+        MAP.forEach(([mine], i) => {
+            if (values[i]) root.style.setProperty(mine, values[i]);
+            else root.style.removeProperty(mine);
+        });
         const bg = values[0];
         const lum = bg ? luminance(bg) : null;
         root.dataset.theme = lum !== null && lum > 0.5 ? "light" : "dark";

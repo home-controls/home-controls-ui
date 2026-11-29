@@ -86,17 +86,18 @@ function Gallery() {
                     <Card
                         title="Controls"
                         actions={
-                            <button class="btn small" onClick={() => toast("Saved")}>
+                            <button type="button" class="btn small" onClick={() => toast("Saved")}>
                                 Toast
                             </button>
                         }
                     >
                         <div class="toolbar">
                             <Toggle on={on} onChange={setOn} label="Power" />
-                            <button class="btn" onClick={() => (readOnly.value = !readOnly.value)}>
+                            <button type="button" class="btn" onClick={() => (readOnly.value = !readOnly.value)}>
                                 {readOnly.value ? "Allow control" : "Read-only"}
                             </button>
                             <button
+                                type="button"
                                 class="btn primary"
                                 onClick={async () =>
                                     toast((await confirmIt({title: "Do it?", body: "A dialog.", confirm: "Do it"})) ? "Done" : "Cancelled", "info")
@@ -105,6 +106,7 @@ function Gallery() {
                                 Dialog
                             </button>
                             <button
+                                type="button"
                                 class="btn danger"
                                 onClick={() => confirmIt({title: "Remove Desk Lamp?", danger: true, typeToConfirm: "Desk Lamp", confirm: "Remove"})}
                             >

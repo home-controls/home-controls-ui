@@ -61,9 +61,11 @@ export function Dialog() {
     };
     const blocked = !!d.typeToConfirm && typed.trim() !== d.typeToConfirm;
     return (
+        // biome-ignore lint/a11y/noStaticElementInteractions: the backdrop is no control: a click on it is the mouse's way to cancel, and Escape, bubbling up from the dialog, the keyboard's
         <div class="palette-back" onClick={() => close(null)} onKeyDown={(e) => e.key === "Escape" && close(null)}>
             {/* role="dialog" belongs on the container, not the form (ARIA in HTML allows a form no dialog role);
-          the form is display: contents, so the layout is the container's */}
+                the form is display: contents, so the layout is the container's */}
+            {/* biome-ignore lint/a11y/useKeyWithClickEvents: this click handler is no action, it only keeps a click inside the dialog from reaching the backdrop; the keyboard's way out (Escape) is on the backdrop */}
             <div class="dialog" role="dialog" aria-modal="true" aria-label={d.title} onClick={(e) => e.stopPropagation()}>
                 <form
                     class="dialog-form"
@@ -90,23 +92,13 @@ export function Dialog() {
                         ) : (
                             <label class="dialog-field">
                                 <span>{f.label}</span>
-                                {f.type === "number" ? (
-                                    <input
-                                        ref={i === 0 ? first : undefined}
-                                        type="number"
-                                        value={values[f.name] ?? ""}
-                                        placeholder={f.placeholder}
-                                        onInput={(e) => setValues({...values, [f.name]: (e.target as HTMLInputElement).value})}
-                                    />
-                                ) : (
-                                    <input
-                                        ref={i === 0 ? first : undefined}
-                                        type="text"
-                                        value={values[f.name] ?? ""}
-                                        placeholder={f.placeholder}
-                                        onInput={(e) => setValues({...values, [f.name]: (e.target as HTMLInputElement).value})}
-                                    />
-                                )}
+                                <input
+                                    ref={i === 0 ? first : undefined}
+                                    type={f.type === "number" ? "number" : "text"}
+                                    value={values[f.name] ?? ""}
+                                    placeholder={f.placeholder}
+                                    onInput={(e) => setValues({...values, [f.name]: (e.target as HTMLInputElement).value})}
+                                />
                             </label>
                         ),
                     )}
@@ -128,7 +120,7 @@ export function Dialog() {
                         <button type="button" class="btn" onClick={() => close(null)}>
                             Cancel
                         </button>
-                        <button ref={okBtn} class={`btn ${d.danger ? "danger" : "primary"}`} disabled={blocked}>
+                        <button type="submit" ref={okBtn} class={`btn ${d.danger ? "danger" : "primary"}`} disabled={blocked}>
                             {d.confirm}
                         </button>
                     </div>

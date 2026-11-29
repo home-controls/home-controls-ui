@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StatusGlow</title>
   <!-- no flash: apply the saved theme before the CSS paints -->
-  <script>try { var t = localStorage.getItem("statusglow-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script>try { const t = localStorage.getItem("statusglow-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="icon" href="../src/assets/logos/statusglow-mark.svg">
   <link rel="stylesheet" href="../src/tokens.css">
   <link rel="stylesheet" href="../src/base.css">
