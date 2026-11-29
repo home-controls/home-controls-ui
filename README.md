@@ -2,10 +2,10 @@
 
 **The one design codebase for every Home Controls app.**
 
-Zigbee Studio, Zigbee Sniffer, Zigbee Bridge, Control4 Studio, StatusGlow and the Home Assistant add-on panels are
+Zigbee Studio, Zigbee Sniffer, Stick Bridge, Control4 Studio, StatusGlow and the Home Assistant add-on panels are
 separate projects, but they should feel like one family: the same tokens, the same layout, the same
 buttons and charts, and the same plain words. This kit is where that look lives. Each app copies it
-in, so a change here reaches all of them. (Until 2.0 this repository was `zigbee-ui`.)
+in, so a change here reaches all of them. (Until 2.2 this repository was `home-controls/zigbee-ui`; GitHub redirects the old name.)
 
 ![Every piece of the kit on one page](docs/screenshots/gallery.png)
 
@@ -13,7 +13,7 @@ in, so a change here reaches all of them. (Until 2.0 this repository was `zigbee
 | --- | --- | --- |
 | Zigbee Studio | Home Assistant add-on: a fast, live page for Zigbee2MQTT | Preact (`web/src/kit/`) |
 | Zigbee Sniffer | Home Assistant add-on + ESP32 firmware: listen to your Zigbee network | Preact (`web/src/kit/`) |
-| Zigbee Bridge | ESP32-P4 firmware: your Zigbee coordinator on Ethernet, with its own dashboard | Preact, one-file page |
+| Stick Bridge | ESP32-P4 firmware: your Zigbee, Thread or Z-Wave stick on Ethernet, with its own dashboard | Preact, one-file page |
 | Control4 Studio | Home Assistant add-on: Control4 wall devices, their buttons, LEDs and automations | Preact (`web/src/kit/`) |
 | StatusGlow | ESP32 Microsoft Teams presence light with a local web UI | plain (`data/kit/`) |
 | HA Admin MCP | Home Assistant add-on panel | plain |
@@ -39,8 +39,8 @@ people and agents to browse. This repository is the source; the design system fo
   `--space-0.5` (2 px) to `--space-12` (48 px); controls `--control-h` (36 px).
 - **Logos.** Every app's mark follows one recipe: an `--accent` tile (radius 14 on a 64 grid), one
   white line figure, one amber `--on` detail; a 24 px line glyph for small places; a lockup of mark +
-  name in Roboto 500. Files in `src/assets/logos/`, by app in `src/logos.ts`. The Zigbee apps keep the
-  blue Zigbee logo (`src/assets/zigbee-logo.png`, `<Logo />`); it belongs to the Connectivity Standards
+  name in Roboto 500. Files in `src/assets/logos/`, by app in `src/logos.ts`. Zigbee Studio and Zigbee
+  Sniffer keep the blue Zigbee logo (`src/assets/zigbee-logo.png`, `<Logo />`); it belongs to the Connectivity Standards
   Alliance. Never redraw a mark. `APPS` in `src/shell.tsx` gives each app in the switcher its logo.
 - **Layout** (`<Shell>`): logo + name on the left (a menu to the other apps when the app knows where
   they are), page tabs on top with an icon and a word (icons only when narrow; a bottom bar on a
