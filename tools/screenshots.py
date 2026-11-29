@@ -19,7 +19,9 @@ from pathlib import Path
 CHROME = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "google-chrome", "chromium", "chromium-browser",
+    "google-chrome",
+    "chromium",
+    "chromium-browser",
 ]
 
 
@@ -45,9 +47,17 @@ def main() -> None:
         name, url = page.split("=", 1)
         with tempfile.TemporaryDirectory() as prof:
             target = (out / f"{name}.png").resolve()
-            args = [chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={prof}",
-                    f"--window-size={w},{h}", f"--virtual-time-budget={a.wait}", f"--screenshot={target}",
-                    "--force-device-scale-factor=1"]
+            args = [
+                chrome(),
+                "--headless=new",
+                "--disable-gpu",
+                "--hide-scrollbars",
+                f"--user-data-dir={prof}",
+                f"--window-size={w},{h}",
+                f"--virtual-time-budget={a.wait}",
+                f"--screenshot={target}",
+                "--force-device-scale-factor=1",
+            ]
             if not a.light:
                 args += ["--force-dark-mode", "--blink-settings=preferredColorScheme=0"]
             subprocess.run(args + [url], check=True, capture_output=True, timeout=120)

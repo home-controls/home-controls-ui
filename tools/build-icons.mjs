@@ -2,9 +2,9 @@
 // (the one place icons are drawn). Pages without Preact use it: <svg class="icon"><use href="kit/plain/icons.svg#home"/></svg>
 // node tools/build-icons.mjs          write it
 // node tools/build-icons.mjs --check  fail if it is out of date
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import {existsSync, readFileSync, writeFileSync} from "node:fs";
+import {dirname, join, resolve} from "node:path";
+import {fileURLToPath} from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const src = readFileSync(join(root, "src", "icons.tsx"), "utf8").replace(/\r\n/g, "\n");
@@ -20,12 +20,12 @@ ${icons.map(([n, d]) => `<symbol id="${n}" viewBox="0 0 24 24" fill="none" strok
 `;
 const out = join(root, "src", "plain", "icons.svg");
 if (process.argv.includes("--check")) {
-  if (!existsSync(out) || readFileSync(out, "utf8").replace(/\r\n/g, "\n") !== svg) {
-    console.error("out of date: src/plain/icons.svg (run npm run build)");
-    process.exit(1);
-  }
-  console.log(`icons: up to date (${icons.length})`);
+    if (!existsSync(out) || readFileSync(out, "utf8").replace(/\r\n/g, "\n") !== svg) {
+        console.error("out of date: src/plain/icons.svg (run npm run build)");
+        process.exit(1);
+    }
+    console.log(`icons: up to date (${icons.length})`);
 } else {
-  writeFileSync(out, svg);
-  console.log(`icons: wrote src/plain/icons.svg (${icons.length})`);
+    writeFileSync(out, svg);
+    console.log(`icons: wrote src/plain/icons.svg (${icons.length})`);
 }

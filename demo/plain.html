@@ -51,17 +51,17 @@
   <script src="../src/plain/hc.js"></script>
   <script>
     HC.initTheme("statusglow-theme");
-    document.querySelectorAll("[data-icon]").forEach(function (s) { s.replaceWith(HC.icon(s.dataset.icon, 18)); });
+    document.querySelectorAll("[data-icon]").forEach((s) => { s.replaceWith(HC.icon(s.dataset.icon, 18)); });
     document.getElementById("since").textContent = "since " + HC.ago(Date.now() / 1000 - 420);
     document.getElementById("up").textContent = HC.duration(7800);
-    document.getElementById("test").onclick = function () { HC.toast("Test pattern sent.", "ok"); };
-    document.getElementById("restart").onclick = function () {
+    document.getElementById("test").onclick = () => { HC.toast("Test pattern sent.", "ok"); };
+    document.getElementById("restart").onclick = () => {
       HC.confirmIt({ title: "Restart StatusGlow?", body: "The light goes dark for about 10 seconds.", confirmLabel: "Restart" })
-        .then(function (yes) { if (yes) HC.toast("Restarting…"); });
+        .then((yes) => { if (yes) HC.toast("Restarting…"); });
     };
-    document.getElementById("reset").onclick = function () {
+    document.getElementById("reset").onclick = () => {
       HC.confirmIt({ title: "Factory reset?", body: "Wi-Fi, Teams sign-in and every setting are erased.", danger: true, confirmText: "StatusGlow", confirmLabel: "Reset" })
-        .then(function (yes) { if (yes) HC.toast("Resetting…", "warn"); });
+        .then((yes) => { if (yes) HC.toast("Resetting…", "warn"); });
     };
   </script>
 </body>
