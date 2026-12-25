@@ -25,7 +25,7 @@ people and agents to browse. This repository is the source; the design system fo
 
 - **Tokens.** `tokens/tokens.json` is the single source of truth. `npm run build` turns it into
   `src/tokens.css` (custom properties, light and dark) and `src/tokens.ts` (the values for code).
-  Never edit those two by hand: `npm run check` fails if they are stale.
+  Never edit those two by hand: CI fails when the committed copies differ from what the build writes.
 - **Colour.** `--bg --surface --text --muted --accent --border` plus the states `--ok --warn --bad
   --info` and `--on` (a light that is on). Defaults are Home Assistant's default theme. Inside HA an
   add-on takes HA's theme from the parent page (`followHomeAssistant`), so it matches whatever theme
@@ -96,7 +96,7 @@ glyphs) link the two stylesheets, write their HTML with `base.css`'s classes, an
 `kit/plain/hc.js`:
 
 ```html
-<script>try { var t = localStorage.getItem("statusglow-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { const t = localStorage.getItem("statusglow-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="kit/tokens.css">
 <link rel="stylesheet" href="kit/base.css">
 ...
@@ -113,9 +113,9 @@ page built this way.
 ## Changing tokens
 
 1. Edit `tokens/tokens.json` (the lists shape the design system reads: `{"tokens":[{"name","value","usage"}]}`).
-2. `npm run build`, then `npm run check`.
+2. `npm run check` (it runs the build too), then commit the regenerated `src/tokens.css` and `src/tokens.ts`.
 3. Mixed colours (`surface-2`, `-soft`, `off`, `grid`) are generated as `color-mix()` so they follow
-   Home Assistant; their fixed values in `tokens.json` are for the design system and `check` fails
+   Home Assistant; their fixed values in `tokens.json` are for the design system and the build fails
    if they drift from the mix.
 4. Bump `VERSION`, add a CHANGELOG entry, sync every app, and update the design system from
    `tokens.json`.
@@ -123,16 +123,17 @@ page built this way.
 ## Gallery
 
 `npm ci`, then `npm run dev` and open http://localhost:5175/demo/ for every piece on one page, under
-each app's name, and http://localhost:5175/demo/plain.html for a plain page. `npm run check` checks the
-generated files and type-checks the kit.
+each app's name, and http://localhost:5175/demo/plain.html for a plain page. `npm run check` runs what
+CI runs: Biome (`npm run lint`; `npm run format` fixes), the type check, the sync test and the build
+(the generated files and the gallery). How code is written and checked: [docs/CODE_STYLE.md](docs/CODE_STYLE.md).
 
 `tools/screenshots.py` takes the README screenshots with headless Chrome (dark, 1440 x 900, a fresh
 profile per page). Point it at a simulator or a mock, never at a real home: the pictures end up public.
 
 ## How releases are made
 
-Releases are tagged commits that the CI has checked (generated files, type check, the gallery build,
-the copy check). The apps take the kit by copying a release into their own repository, where their
+Releases are tagged commits that the CI has checked (lint, type check, the copy check, the generated
+files and the gallery build). The apps take the kit by copying a release into their own repository, where their
 builds check the copy against `KIT.json`.
 
 ## License

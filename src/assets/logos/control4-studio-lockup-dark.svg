@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1164" height="256" viewBox="0 0 291 64">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Control4 Studio" width="1164" height="256" viewBox="0 0 291 64">
   <rect width="64" height="64" rx="14" fill="#03a9f4"/>
   <rect x="15" y="8" width="34" height="48" rx="7" fill="none" stroke="#ffffff" stroke-width="4"/>
   <path d="M30 20h11M30 32h11M30 44h11" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
