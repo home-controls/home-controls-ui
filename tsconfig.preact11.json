@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "preact": ["./node_modules/preact-11"],
+      "preact/*": ["./node_modules/preact-11/*"]
+    }
+  },
+  "include": ["src"]
+}
