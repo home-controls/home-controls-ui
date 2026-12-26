@@ -7,7 +7,7 @@
     "dev": "vite --port 5175 --strictPort",
     "lint": "biome ci .",
     "format": "biome check --write .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.preact11.json",
     "test": "node tools/sync-test.mjs",
     "build": "node tools/build-tokens.mjs && node tools/build-icons.mjs && vite build demo --outDir ../dist/gallery --emptyOutDir",
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
@@ -20,6 +20,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@preact/preset-vite": "2.10.6",
+    "preact-11": "npm:preact@11.3.0",
     "typescript": "6.0.3",
     "vite": "8.3.5"
   }
