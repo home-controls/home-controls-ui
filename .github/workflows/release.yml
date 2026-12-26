@@ -1,12 +1,14 @@
 # A release: push a tag v<version> (VERSION) on a commit that follows main. Checks the tag against
 # VERSION, package.json and CHANGELOG.md, runs CI, moves main to the tag and makes the GitHub release.
 # The apps take the kit by copying it (tools/sync.mjs), so a release is a marker, not a download.
+# A tag v<next version>-rcN on a commit of main is a release candidate, published as a GitHub pre-release. The next
+# version is the one on top of the changelog; the files keep stating the released one until its release.
 # Run by hand (Actions, Release, Run workflow) it is a dry run that publishes nothing.
 name: Release
 
 on:
   push:
-    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+    tags: ["v[0-9]+.[0-9]+.[0-9]+", "v[0-9]+.[0-9]+.[0-9]+-rc[0-9]+"]
   workflow_dispatch:
 
 permissions: {}
@@ -24,6 +26,7 @@ jobs:
     outputs:
       version: ${{ steps.v.outputs.version }}
       publish: ${{ steps.v.outputs.publish }}
+      candidate: ${{ steps.v.outputs.candidate }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,9 +34,16 @@ jobs:
           fetch-depth: 0
       - id: v
         run: |
+          candidate=false
+          case "$GITHUB_REF_TYPE:$GITHUB_REF_NAME" in tag:*-rc*) candidate=true ;; esac
           if [ "$GITHUB_REF_TYPE" = tag ]; then
             version=$(python3 tools/release_info.py --tag "$GITHUB_REF_NAME")
-            if ! git merge-base --is-ancestor origin/main HEAD; then
+            if [ "$candidate" = true ]; then
+              if ! git merge-base --is-ancestor HEAD origin/main; then
+                echo "::error::$GITHUB_REF_NAME isn't on main: tag a commit that was merged"
+                exit 1
+              fi
+            elif ! git merge-base --is-ancestor origin/main HEAD; then
               echo "::error::$GITHUB_REF_NAME doesn't follow main, so main can't move to it: tag a commit on top of main"
               exit 1
             fi
@@ -44,6 +54,7 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
 
   ci:
     name: CI
@@ -74,6 +85,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false # the push below uses the release deploy key
       - name: Move main to the release
+        if: needs.info.outputs.candidate != 'true'
         # main takes changes only through pull requests that pass CI; this push is the ruleset's one bypass, the
         # release deploy key, a secret of the release environment, which only v* tags can use
         env:
@@ -91,4 +103,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 tools/release_info.py --tag "$GITHUB_REF_NAME" --notes "$RUNNER_TEMP/notes.md" >/dev/null
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Home Controls UI $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+          case "$VERSION" in
+            *-rc*) kind=(--prerelease --latest=false); title="Home Controls UI $VERSION (release candidate)" ;;
+            *) kind=(--latest); title="Home Controls UI $VERSION" ;;
+          esac
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$title" "${kind[@]}" --notes-file "$RUNNER_TEMP/notes.md"

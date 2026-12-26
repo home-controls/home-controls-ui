@@ -132,6 +132,8 @@ profile per page). Point it at a simulator or a mock, never at a real home: the 
 
 ## How releases are made
 
+Changes go out as release candidates first (`2.3.0-rc1`, a GitHub pre-release), on any day, and then as a release.
+
 Releases are tagged commits that the CI has checked (lint, type check, the copy check, the generated
 files and the gallery build). The apps take the kit by copying a release into their own repository, where their
 builds check the copy against `KIT.json`.
