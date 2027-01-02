@@ -89,12 +89,25 @@ export function Dialog() {
                                 />
                                 <span>{f.label}</span>
                             </label>
+                        ) : // One input per type, each with a literal `type`: preact 11 types a text input by its `type` and
+                        // rejects a "number" | "text" union.
+                        f.type === "number" ? (
+                            <label class="dialog-field">
+                                <span>{f.label}</span>
+                                <input
+                                    ref={i === 0 ? first : undefined}
+                                    type="number"
+                                    value={values[f.name] ?? ""}
+                                    placeholder={f.placeholder}
+                                    onInput={(e) => setValues({...values, [f.name]: (e.target as HTMLInputElement).value})}
+                                />
+                            </label>
                         ) : (
                             <label class="dialog-field">
                                 <span>{f.label}</span>
                                 <input
                                     ref={i === 0 ? first : undefined}
-                                    type={f.type === "number" ? "number" : "text"}
+                                    type="text"
                                     value={values[f.name] ?? ""}
                                     placeholder={f.placeholder}
                                     onInput={(e) => setValues({...values, [f.name]: (e.target as HTMLInputElement).value})}
